@@ -2647,3 +2647,84 @@ h1 {
     margin-top: 36px;
   }
 }
+/* Mobile layout polish */
+@media (max-width: 760px) {
+  body,
+  .landing-shell {
+    overflow-x: clip;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 14px 20px 48px;
+  }
+
+  .hero-grid {
+    min-height: auto;
+    gap: 20px;
+    padding-top: 30px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .hero-copy p {
+    margin-top: 20px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .hero-actions .btn {
+    min-height: 52px;
+  }
+
+  .content-section {
+    padding: 56px 20px;
+  }
+
+  .content-card,
+  .service-card,
+  .feature-card,
+  .mission-card,
+  .ceo-card,
+  .contact-card,
+  .timeline-card {
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .product-card div {
+    padding: 20px;
+  }
+
+  .product-card img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .contact-card {
+    gap: 18px;
+  }
+
+  .contact-card a {
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer {
+    padding: 44px 20px 20px;
+  }
+
+  .footer-inner {
+    gap: 28px;
+  }
+
+  .footer-brand-panel p {
+    margin-top: 14px;
+  }
+}
