@@ -2771,3 +2771,18 @@ h1 {
     margin-top: 36px;
   }
 }
+/* Keep the full navigation on desktop and tablet screens. */
+@media (min-width: 761px) {
+  .site-header {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .nav-links {
+    display: flex;
+  }
+
+  .mobile-menu-button,
+  .mobile-nav {
+    display: none !important;
+  }
+}
