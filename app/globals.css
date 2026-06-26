@@ -2728,3 +2728,46 @@ h1 {
     margin-top: 14px;
   }
 }
+/* Phone-only structure: desktop and tablet layouts remain unchanged. */
+@media (max-width: 760px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .nav-actions {
+    justify-self: end;
+  }
+
+  .mobile-menu-button,
+  .nav-cta {
+    min-height: 44px;
+  }
+
+  .mobile-nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .section-grid,
+  .split-section,
+  .contact-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-brand-panel {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 36px;
+  }
+}
