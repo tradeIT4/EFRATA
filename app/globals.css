@@ -3011,3 +3011,49 @@ h1 {
     font-size: 11px;
   }
 }
+/* EmailJS contact form */
+.contact-card:has(.contact-form) {
+  display: block;
+  max-width: 760px;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  outline: none;
+  padding: 13px 14px;
+  color: var(--white);
+  background: rgba(4, 24, 43, 0.48);
+  font: inherit;
+}
+
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+.contact-form-message { grid-column: 1 / -1; }
+.contact-form .btn { margin-top: 22px; border: 0; cursor: pointer; }
+.contact-form .btn:disabled { cursor: wait; opacity: 0.7; }
+.form-status { margin: 14px 0 0; font-weight: 700; }
+.form-status.success { color: #aaf2d7; }
+.form-status.error { color: #ffd2c7; }
+
+@media (max-width: 760px) {
+  .contact-form-grid { grid-template-columns: 1fr; gap: 14px; }
+  .contact-form-message { grid-column: auto; }
+}
