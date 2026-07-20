@@ -27,8 +27,8 @@ export default function ContactForm() {
       phone: formData.get("phone"),
       subject: formData.get("subject"),
       message: formData.get("message"),
-      to_email: "it4tradethiopia@gmail.com",
-      to_name: "IT4 Trade Ethiopia",
+      to_email: toEmail,
+      to_name: "Eferata Import Export",
       reply_to: formData.get("email"),
     };
 
