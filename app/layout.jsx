@@ -1,6 +1,7 @@
-﻿import "./globals.css";
+import "./globals.css";
 import MotionEffects from "./components/MotionEffects";
 import SiteFooter from "./components/SiteFooter";
+import AmharicTranslator from "./components/AmharicTranslator";
 
 export const metadata = {
   title: "EFERATA IMPORT EXPORT PLC | Ethiopian Export Company",
@@ -18,10 +19,12 @@ export const metadata = {
   ],
 };
 
+const languageScript = `try{var l=localStorage.getItem('eferata-language');if(l==='am')document.documentElement.lang='am'}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}<SiteFooter /><MotionEffects /></body>
+    <html lang="en" suppressHydrationWarning>
+      <body><script dangerouslySetInnerHTML={{ __html: languageScript }} />{children}<SiteFooter /><AmharicTranslator /><MotionEffects /></body>
     </html>
   );
 }

@@ -1,12 +1,15 @@
 import SiteHeader from "./components/SiteHeader";
+import Image from "next/image";
 import ContactForm from "./components/ContactForm";
-import { products } from "./content";
+import FAQAccordion from "./components/FAQAccordion";
+import LocalizedText from "./components/LocalizedText";
+import { faqs, insights, products, testimonials } from "./content";
 
 const stats = [
-  ["2026", "Established"],
-  ["6", "Export Services"],
-  ["6", "Featured Products"],
-  ["Global", "Trade Focus"],
+  ["2026", "Established", "የተመሠረተበት"],
+  ["6", "Export Services", "የወጪ ንግድ አገልግሎቶች"],
+  ["6", "Featured Products", "ተመራጭ ምርቶች"],
+  ["Global", "Trade Focus", "የንግድ ትኩረት", "ዓለም አቀፍ"],
 ];
 
 const services = [
@@ -85,45 +88,42 @@ export default function HomePage() {
 
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">Ethiopian Export Company</span>
-            <h1>EFERATA<br />IMPORT EXPORT</h1>
-            <p>
-              Connecting Ethiopian Agricultural Products to Global Markets through quality, reliability,
-              sustainability, and customer-focused International Trade.
-            </p>
+            <LocalizedText as="span" en="Ethiopian Export Company" am="የኢትዮጵያ የወጪ ንግድ ድርጅት" />
+            <LocalizedText as="h1" en={<>EFERATA<br />IMPORT EXPORT</>} am={<>ኤፍራታ<br />ኢምፖርት ኤክስፖርት</>} />
+            <LocalizedText as="p" en="Connecting Ethiopian Agricultural Products to Global Markets through quality, reliability, sustainability, and customer-focused International Trade." am="ጥራትን፣ አስተማማኝነትን፣ ዘላቂነትንና ለደንበኛ ቅድሚያ የሚሰጥ አገልግሎትን በማስቀደም፣ የኢትዮጵያ የግብርና ምርቶችን ከዓለም አቀፍ ገበያዎች ጋር እናገናኛለን።" />
             <div className="hero-actions">
-              <a className="btn btn-primary" href="/contact">Get Export Quote</a>
-              <a className="btn btn-secondary" href="/contact">Contact Our Team</a>
+              <a className="btn btn-primary" href="/contact"><LocalizedText en="Get Export Quote" am="የወጪ ንግድ ዋጋ ይጠይቁ" /></a>
+              <a className="btn btn-secondary" href="/contact"><LocalizedText en="Contact Our Team" am="ቡድናችንን ያግኙ" /></a>
             </div>
           </div>
 
           <div className="floating-ui" aria-label="Export company dashboard preview">
             <article className="glass-card review-card" id="reviews">
               <div>
-                <span className="card-label">Trade Partner Trust</span>
-                <strong>4.8<span>★</span></strong>
+                <LocalizedText as="span" en="Buyer Assurance" am="ለገዢዎች የጥራት ማረጋገጫ" />
+                <strong><LocalizedText en="Quality" am="ጥራት" /><span>+</span></strong>
               </div>
-              <div className="avatars" aria-hidden="true"><span /><span /><span /><span>+</span></div>
+              <LocalizedText as="span" en="Farm to port controls" am="ከእርሻ እስከ ወደብ የጥራት ቁጥጥር" />
             </article>
 
             <article className="glass-card tracking-card" id="track-shipment">
               <div className="card-topline">
-                <span className="card-label">Global Export Route</span>
-                <span className="status-pill">Ready for Buyers</span>
+                <LocalizedText as="span" en="Global Export Route" am="ዓለም አቀፍ የወጪ ንግድ መስመር" />
+                <LocalizedText as="span" en="Ready for Buyers" am="ለገዢዎች ዝግጁ" />
               </div>
               <div className="route-row">
-                <strong>Ethiopia</strong>
+                <LocalizedText as="strong" en="Ethiopia" am="ኢትዮጵያ" />
                 <svg viewBox="0 0 180 32" aria-hidden="true">
                   <path className="route-path" d="M8 16 C46 4 72 28 108 16 S154 8 172 16" fill="none" />
                   <circle className="route-dot" r="4" />
                 </svg>
-                <strong>Global Markets</strong>
+                <LocalizedText as="strong" en="Global Markets" am="ዓለም አቀፍ ገበያዎች" />
               </div>
               <div className="progress-line"><span /></div>
             </article>
 
             <article className="glass-card booking-card" id="quote">
-              <span className="card-label">Export Inquiry</span>
+              <LocalizedText as="span" en="Export Inquiry" am="የወጪ ንግድ ጥያቄ" />
               <div className="booking-main">
                 <span className="container-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
@@ -132,15 +132,15 @@ export default function HomePage() {
                   </svg>
                 </span>
                 <div>
-                  <strong>Seed Exports & Frankincense</strong>
-                  <p>Export quote and buyer support available</p>
+                  <LocalizedText as="strong" en="Seed Exports & Frankincense" am="የዘር ምርቶችና ዕጣን ወጪ ንግድ" />
+                  <LocalizedText as="p" en="Export quote and buyer support available" am="የዋጋ ማቅረቢያና የገዢ ድጋፍ ይገኛል" />
                 </div>
               </div>
-              <a className="booking-button" href="/contact">Get Export Quote</a>
+              <a className="booking-button" href="/contact"><LocalizedText en="Get Export Quote" am="የወጪ ንግድ ዋጋ ይጠይቁ" /></a>
             </article>
 
             <article className="glass-card stats-card" id="about">
-              {stats.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
+              {stats.map(([value, label, labelAm, valueAm = value]) => <div key={label}><LocalizedText as="strong" en={value} am={valueAm} /><LocalizedText en={label} am={labelAm} /></div>)}
             </article>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function HomePage() {
         <div className="section-grid product-grid">
           {products.map(({ title, slug, image, description, note }) => (
             <a className="content-card product-card product-card-link" href={`/products#${slug}`} key={title} aria-label={`Read details about ${title}`}>
-              <img src={image} alt={`${title} export product`} />
+              <Image src={image} alt={`${title} export product`} width={720} height={405} sizes="(max-width: 960px) 100vw, 50vw" />
               <div>
                 <span className="card-label">Featured Product</span>
                 <h3>{title}</h3>
@@ -199,14 +199,14 @@ export default function HomePage() {
             <div className="section-grid feature-grid trust-grid">
               {whyChooseUs.map(([title, description]) => (
                 <article className="content-card feature-card trust-card" key={title}>
-                  <span>✓</span>
+                  <span>{"\u2713"}</span>
                   <div><h3>{title}</h3><p>{description}</p></div>
                 </article>
               ))}
             </div>
           </div>
           <article className="content-card visual-card trust-visual-card">
-            <img src="/images/New%20folder/7.%20Export%20%26%20Logistics.jpg" alt="Global export logistics coordination" />
+            <Image src="/images/New%20folder/7.%20Export%20%26%20Logistics.jpg" alt="Global export logistics coordination" width={720} height={540} sizes="(max-width: 960px) 100vw, 42vw" />
             <div><span className="card-label">Global Export</span><strong>Reliable routes for international buyers</strong><p>From Ethiopian producers to international markets with professional coordination.</p></div>
           </article>
         </div>
@@ -243,6 +243,36 @@ export default function HomePage() {
         </article>
       </section>
 
+      <section className="content-section faq-section" aria-labelledby="faq-title">
+        <div className="faq-layout">
+          <div className="section-heading align-left"><span className="eyebrow">Buyer Information</span><h2 id="faq-title">Frequently Asked Questions</h2><p>Clear answers about our products, quality standards, trade terms, and bulk export inquiries.</p><a className="btn btn-primary faq-contact-link" href="/contact">Ask another question</a></div>
+          <FAQAccordion items={faqs} />
+        </div>
+      </section>
+
+      <section className="content-section testimonials-section" aria-labelledby="testimonials-title">
+        <div className="section-heading">
+          <span className="eyebrow">Sample Customer Feedback</span>
+          <h2 id="testimonials-title">Testimonials</h2>
+          <p>Demonstration content for layout review. Replace these samples with verified customer statements before publishing.</p>
+        </div>
+        <div className="section-grid testimonials-grid">
+          {testimonials.map(({ name, role, location, text, rating, isSample }) => (
+            <article className="content-card testimonial-card" key={name}>
+              <div className="testimonial-card-topline"><span className="quote-mark" aria-hidden="true">&ldquo;</span>{isSample && <span className="placeholder-label">Sample testimonial</span>}</div>
+              <p>{text}</p>
+              <p className="testimonial-rating" aria-label={`${rating} out of 5 stars`}>{"★".repeat(rating)}</p>
+              <footer><span className="testimonial-avatar" aria-hidden="true">{name.charAt(7)}</span><div><strong>{name}</strong><span>{role} / {location}</span></div></footer>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="content-section insights-section" aria-labelledby="insights-title">
+        <div className="section-heading"><span className="eyebrow">Industry Insights</span><h2 id="insights-title">Practical Guidance for Global Buyers</h2><p>Explore quality, payment, and logistics considerations for sourcing Ethiopian agricultural commodities.</p></div>
+        <div className="section-grid insights-grid">{insights.map(({ category, title, summary, href }) => <article className="content-card insight-card" key={title}><span className="card-label">{category}</span><h3>{title}</h3><p>{summary}</p><a className="read-more" href={href}>Discuss this topic with our team</a></article>)}</div>
+      </section>
+
       <section className="content-section contact-section" id="contact" aria-labelledby="contact-title">
         <div className="section-heading">
           <span className="eyebrow">Contact Our Team</span>
@@ -256,6 +286,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 

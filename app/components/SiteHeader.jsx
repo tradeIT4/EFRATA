@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import LanguageToggle from "./LanguageToggle";
 
 const navItems = [
   ["Home", "/"],
@@ -27,6 +28,7 @@ export default function SiteHeader() {
       </nav>
 
       <div className="nav-actions">
+        <LanguageToggle />
         <a className="nav-cta" href="/contact"><span className="nav-cta-full">Get Export Quote</span><span className="nav-cta-short">Get Quote</span></a>
         <button
           className="mobile-menu-button"
