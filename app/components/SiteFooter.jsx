@@ -61,11 +61,12 @@ export default function SiteFooter() {
 
         <section className="footer-column footer-contact">
           <h2>Contact</h2>
-          <span><FooterIcon name="user" />Yohannes Areaya</span>
-          <a href="mailto:eferataimportandexportplc@gmail.com"><FooterIcon name="mail" />eferataimportandexportplc@gmail.com</a>
-          <a href="tel:+251911688948"><FooterIcon name="phone" />+251 911 688 948</a>
-          <a href="https://wa.me/251988867778"><FooterIcon name="whatsapp" />WhatsApp: 098 886 7778</a>
-          <a href="https://wa.me/41767175522"><FooterIcon name="whatsapp" />WhatsApp: +41 76 717 55 22</a>
+          <span><FooterIcon name="user" />Tsegaw Gebeyaw</span>
+          <span><FooterIcon name="shield" />Eferata Import Export PLC</span>
+          <a href="mailto:info@eferata.com"><FooterIcon name="mail" />info@eferata.com</a>
+          <a href="tel:+251911688948"><FooterIcon name="phone" />+251 911 688 948 / +251 918 666 779</a>
+          <a href="https://t.me/+251918666779"><FooterIcon name="arrow" />Telegram: +251 918 666 779</a>
+          <a href="https://wa.me/251988867778"><FooterIcon name="whatsapp" />WhatsApp: +251 988 867 778</a>
           <small><FooterIcon name="globe" />Global Export Support</small>
         </section>
       </div>

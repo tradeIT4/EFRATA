@@ -1,5 +1,6 @@
 import SiteHeader from "../components/SiteHeader";
 import ContactForm from "../components/ContactForm";
+import ContactDetails from "../components/ContactDetails";
 
 export const metadata = { title: "Contact | EFERATA IMPORT EXPORT PLC" };
 
@@ -13,9 +14,10 @@ export default function ContactPage() {
           <h1>Start an Export Inquiry</h1>
           <p>Contact EFERATA IMPORT EXPORT PLC for Oil Seeds Export, Frankincense Export, Agricultural Products, and International Trade opportunities.</p>
         </div>
-        <article className="content-card contact-card">
-          <ContactForm />
-        </article>
+        <div className="contact-layout">
+          <ContactDetails />
+          <article className="content-card contact-card"><ContactForm /></article>
+        </div>
       </section>
     </main>
   );

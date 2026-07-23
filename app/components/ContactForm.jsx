@@ -6,6 +6,7 @@ import emailjs from "@emailjs/browser";
 const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+const toEmail = "info@eferata.com";
 
 export default function ContactForm() {
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -38,7 +39,10 @@ export default function ContactForm() {
     try {
       await emailjs.send(serviceId, templateId, templateParams, { publicKey });
       form.reset();
-      setStatus({ type: "success", message: "Thank you. Your inquiry has been sent successfully." });
+      setStatus({
+        type: "success",
+        message: "Your inquiry has been received. Our export team will review your requirements and respond as soon as possible.",
+      });
     } catch (error) {
       const details = error?.text || error?.message || (error?.status ? `EmailJS error ${error.status}` : "");
       setStatus({ type: "error", message: details ? `Email delivery failed: ${details}` : "EmailJS rejected the request. Check the template recipient and allowed origins in EmailJS." });
@@ -49,6 +53,11 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
+      <div className="contact-form-heading">
+        <span>International inquiries</span>
+        <h2>Tell us what you need</h2>
+        <p>Share your product, quantity, destination, and timeline so our team can prepare a relevant response.</p>
+      </div>
       <div className="contact-form-grid">
         <label>Full name<input name="name" type="text" autoComplete="name" required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
@@ -57,7 +66,15 @@ export default function ContactForm() {
         <label className="contact-form-message">Message<textarea name="message" rows="6" required /></label>
       </div>
       <button className="btn btn-primary" type="submit" disabled={isSending}>{isSending ? "Sending inquiry..." : "Send inquiry"}</button>
-      {status.message && <p className={`form-status ${status.type}`} role="status">{status.message}</p>}
+      {status.message && (
+        <div className={`form-status ${status.type}`} role="status" aria-live="polite">
+          {status.type === "success" && <span className="form-status-icon" aria-hidden="true">&#10003;</span>}
+          <p>
+            <strong>{status.type === "success" ? "Thank you for contacting Eferata Import Export PLC." : "We couldn't send your inquiry."}</strong>
+            {status.message}
+          </p>
+        </div>
+      )}
     </form>
   );
 }

@@ -1,6 +1,7 @@
 import SiteHeader from "./components/SiteHeader";
 import Image from "next/image";
 import ContactForm from "./components/ContactForm";
+import ContactDetails from "./components/ContactDetails";
 import FAQAccordion from "./components/FAQAccordion";
 import LocalizedText from "./components/LocalizedText";
 import { faqs, insights, products, testimonials } from "./content";
@@ -279,9 +280,10 @@ export default function HomePage() {
           <h2 id="contact-title">Start an Export Inquiry</h2>
           <p>Contact EFERATA IMPORT EXPORT PLC for Oil Seeds Export, Frankincense Export, Agricultural Products, and International Trade opportunities.</p>
         </div>
-        <article className="content-card contact-card">
-          <ContactForm />
-        </article>
+        <div className="contact-layout">
+          <ContactDetails />
+          <article className="content-card contact-card"><ContactForm /></article>
+        </div>
       </section>
     </main>
   );
