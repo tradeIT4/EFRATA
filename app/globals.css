@@ -3428,19 +3428,25 @@ h1 {
   .booking-main,
   .booking-main > div { min-width: 0; }
 
-  .card-topline { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; }
-  .card-topline > * { max-width: 100%; overflow-wrap: anywhere; }
+  .card-topline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: flex-start;
+    gap: 8px 12px;
+  }
+  .card-topline > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 
   .route-row {
     display: grid;
-    grid-template-columns: max-content minmax(44px, 1fr) max-content;
+    grid-template-columns: minmax(0, 1fr) minmax(32px, 0.8fr) minmax(0, 1fr);
     gap: 8px;
   }
 
   .route-row strong {
     min-width: 0;
-    max-width: 92px;
+    max-width: 100%;
     overflow-wrap: anywhere;
+    word-break: break-word;
     font-size: 12px;
     line-height: 1.25;
   }
@@ -3454,11 +3460,20 @@ h1 {
 
   .booking-button,
   .hero-actions .btn {
+    width: 100%;
     max-width: 100%;
     padding-inline: 16px;
     white-space: normal;
     text-align: center;
   }
+
+  .floating-ui svg,
+  .content-section img,
+  .content-section svg { max-width: 100%; }
+}
+
+@media (max-width: 540px) {
+  .nav-cta { display: none; }
 }
 
 @media (max-width: 360px) {
@@ -3468,5 +3483,5 @@ h1 {
   .language-toggle { grid-template-columns: repeat(2, 32px); }
   .language-toggle button { min-width: 32px; padding-inline: 3px; }
   .nav-actions { gap: 4px; }
-  .route-row strong { max-width: 76px; font-size: 11px; }
+  .route-row strong { font-size: 11px; }
 }
