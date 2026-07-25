@@ -1795,12 +1795,6 @@ h1 {
   }
 }
 
-@media (max-width: 420px) {
-  .nav-cta {
-    display: none;
-  }
-}
-
 /* Bottom nav for mobile view only */
 .mobile-bottom-nav {
   display: none;
@@ -3486,8 +3480,7 @@ h1 {
     font-size: 11px;
     min-height: 36px;
   }
-  .site-header { grid-template-columns: 1fr; gap: 8px; justify-items: center; }
-  .nav-actions { justify-self: center; }
+
   .route-row {
     grid-template-columns: 1fr;
     text-align: center;
