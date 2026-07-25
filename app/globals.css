@@ -3404,3 +3404,69 @@ h1 {
     height: 38px;
   }
 }
+
+/* Mobile overflow guard: keep hero dashboard content inside the viewport. */
+@media (max-width: 760px) {
+  html,
+  body { width: 100%; max-width: 100%; overflow-x: hidden; }
+
+  .landing-shell,
+  .hero,
+  .site-header,
+  .hero-grid,
+  .hero-copy,
+  .floating-ui,
+  .glass-card { width: 100%; max-width: 100%; min-width: 0; }
+
+  .hero { padding-inline: clamp(14px, 5vw, 20px); }
+  .site-header { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .brand,
+  .nav-actions,
+  .card-topline,
+  .route-row,
+  .booking-main,
+  .booking-main > div { min-width: 0; }
+
+  .card-topline { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; }
+  .card-topline > * { max-width: 100%; overflow-wrap: anywhere; }
+
+  .route-row {
+    display: grid;
+    grid-template-columns: max-content minmax(44px, 1fr) max-content;
+    gap: 8px;
+  }
+
+  .route-row strong {
+    min-width: 0;
+    max-width: 92px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .route-row strong:last-child { text-align: right; }
+  .route-row svg { min-width: 0; }
+
+  .booking-main > div,
+  .booking-main strong,
+  .booking-main p { max-width: 100%; overflow-wrap: anywhere; }
+
+  .booking-button,
+  .hero-actions .btn {
+    max-width: 100%;
+    padding-inline: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero { padding-inline: 12px; }
+  .glass-card { padding: 18px; }
+  .site-header .brand-mark { width: 46px; height: 46px; }
+  .language-toggle { grid-template-columns: repeat(2, 32px); }
+  .language-toggle button { min-width: 32px; padding-inline: 3px; }
+  .nav-actions { gap: 4px; }
+  .route-row strong { max-width: 76px; font-size: 11px; }
+}
