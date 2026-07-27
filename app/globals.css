@@ -2772,8 +2772,9 @@ h1 {
     margin-top: 36px;
   }
 }
-/* Keep the full navigation on desktop and tablet screens. */
-@media (min-width: 761px) {
+/* Keep the full navigation only where every header control fits comfortably.
+   Tablet and narrow landscape screens use the compact menu defined above. */
+@media (min-width: 1121px) {
   .site-header {
     grid-template-columns: 1fr auto 1fr;
   }
@@ -2910,6 +2911,17 @@ h1 {
   .stats-card span {
     margin-top: 3px;
     font-size: 9px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .brand,
+  .nav-actions {
+    min-width: 0;
   }
 }
 /* Reference desktop layout */
@@ -3475,10 +3487,22 @@ h1 {
 }
 
 @media (max-width: 480px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .nav-actions {
+    min-width: 0;
+    gap: 5px;
+  }
+
   .nav-cta {
+    max-width: 86px;
     padding: 0 8px;
     font-size: 11px;
     min-height: 36px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .route-row {

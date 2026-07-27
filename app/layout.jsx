@@ -19,6 +19,11 @@ export const metadata = {
   ],
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
+
 const languageScript = `try{var l=localStorage.getItem('eferata-language');if(l==='am')document.documentElement.lang='am'}catch(e){}`;
 
 export default function RootLayout({ children }) {
